@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Wallet Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-900 text-white min-h-screen p-10">
+
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold">Hello, <%= user.name %> 👋</h1>
+    <a href="/logout" class="bg-red-600 px-4 py-2 rounded hover:bg-red-700">Logout</a>
+  </div>
+
+  <div class="bg-zinc-800 border border-zinc-700 p-6 rounded max-w-lg mb-8">
+    <p class="text-xl font-semibold">Current Balance</p>
+    <p class="text-4xl mt-2">₹<%= user.balance %></p>
+  </div>
+
+  <div class="flex gap-4 mb-8">
+    <a href="/deposit" class="bg-green-600 px-6 py-3 rounded hover:bg-green-700">Deposit</a>
+    <a href="/withdraw" class="bg-yellow-600 px-6 py-3 rounded hover:bg-yellow-700">Withdraw</a>
+  </div>
+
+  <h2 class="text-xl mb-4">Transaction History</h2>
+
+  <% user.expenses.slice().reverse().forEach(t => { %>
+    <div class="bg-zinc-800 border border-zinc-700 p-4 rounded mb-3 max-w-xl">
+      <p class="text-sm capitalize">Category: <%= t.category %></p>
+      <p class="text-lg font-semibold <%= t.amount >= 0 ? 'text-green-400' : 'text-red-400' %>">
+        <%= t.amount >= 0 ? '+' : '' %>₹<%= t.amount %>
+      </p>
+      <small class="text-zinc-400"><%= t.date.toLocaleString() %></small>
+    </div>
+  <% }) %>
+
+</body>
+</html>

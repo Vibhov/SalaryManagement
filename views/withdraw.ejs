@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Withdraw Money</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-900 text-white min-h-screen p-10">
+
+  <a href="/wallet" class="bg-zinc-700 px-3 py-2 rounded mb-6 inline-block">← Back</a>
+
+  <h1 class="text-2xl font-bold mb-4">Withdraw Money</h1>
+
+  <form action="/withdraw" method="POST" class="bg-zinc-800 p-6 rounded max-w-md">
+
+    <label class="block mb-2">Select Category</label>
+    <select name="category" class="p-2 w-full rounded bg-zinc-700 mb-4">
+      <option>child</option>
+      <option>food</option>
+      <option>shopping</option>
+      <option>saving</option>
+      <option>self</option>
+    </select>
+
+    <input type="number" name="amount" placeholder="Enter Amount" required class="p-2 w-full rounded bg-zinc-700 mb-4">
+
+    <button class="bg-yellow-600 px-4 py-2 rounded hover:bg-yellow-700">Withdraw</button>
+  </form>
+
+</body>
+</html>
